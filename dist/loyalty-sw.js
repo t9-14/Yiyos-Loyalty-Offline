@@ -1,5 +1,5 @@
 'use strict';
-const cacheName='yiyo-loyalty-offline-v1';
+const cacheName='yiyo-loyalty-offline-v2';
 const assets=['/offline.html','/offline-ui.js','/offline-ledger.js','/offline-qr.js','/jsQR.js','/loyalty.webmanifest','/loyalty-192.png','/loyalty-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(cacheName);

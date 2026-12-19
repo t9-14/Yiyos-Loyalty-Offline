@@ -10,7 +10,11 @@ function show(card){
   const code=qrcode(0,'M');code.addData(prefix+card.id);code.make();
   el('qr').src=code.createDataURL(6,24);
   el('cardId').textContent=card.id;
-  el('balance').textContent=card.stamps+' '+(card.stamps===1?'stamp':'stamps')+' · Saved on this phone only';
+  const n=card.stamps;
+  el('balance').textContent=n+' '+(n===1?'stamp':'stamps');
+  el('balanceNote').textContent=n>5?'First five shown · Full count above · Saved on this phone only':'Saved on this phone only · Test card';
+  const cup='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 8h2a2 2 0 0 1 0 4h-2M3 21h16M9 3h3"/></svg>';
+  el('stampLine').innerHTML=Array.from({length:5},(_,i)=>i<n?'<span class="stamp-dot filled">'+cup+'</span>':'<span class="stamp-dot">'+(i+1)+'</span>').join('');
   el('card').hidden=false;active=card.id;
 }
 function stop(){
