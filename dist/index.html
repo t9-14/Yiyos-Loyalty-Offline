@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yiyo’s Loyalty Card | Camera Demo</title>
+<style>
+:root{color-scheme:light;--ink:#192f52;--blue:#dceaf9;--sun:#ffd467;--paper:#fffaf0;--line:#c5d4e3}*{box-sizing:border-box}body{margin:0;background:var(--blue);color:var(--ink);font:16px/1.5 system-ui,sans-serif}.awning{height:32px;background:repeating-linear-gradient(90deg,var(--ink) 0 55px,var(--sun) 55px 110px);mask:radial-gradient(circle at 27.5px 5px,#000 27px,transparent 28px) 0 0/55px 100% repeat-x}main{max-width:540px;padding:22px 18px 40px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}.brand{font-weight:900;font-size:1.3rem;letter-spacing:-.045em}.badge{background:var(--sun);padding:4px 10px;border-radius:999px;font-size:.875rem;font-weight:750}.panel{background:var(--paper);border:2px solid var(--ink);border-radius:22px;padding:22px;box-shadow:4px 5px 0 #a5bed9}.label{font-weight:800;font-size:.88rem;letter-spacing:.11em;text-transform:uppercase}h1{font:900 clamp(2.25rem,8vw,3.2rem)/1 system-ui;letter-spacing:-.065em;margin:9px 0 13px}h2{font-size:1.5rem;margin:6px 0}p{margin:8px 0 16px}.tabs{display:flex;gap:8px;margin:0 0 13px}.tabs button{flex:1;background:#f2f7ff;color:var(--ink);border:1px solid var(--line)}.tabs [aria-pressed=true]{background:var(--ink);color:white}.stamps{display:grid;gap:6px;grid-template-columns:repeat(5,1fr);margin:16px 0}.stamp{border:1px dashed #889bb3;display:grid;place-items:center;aspect-ratio:1;border-radius:100%;background:#fff;max-width:74px}.stamp.filled{border:1px solid var(--ink);background:var(--sun)}svg{width:45%;height:45%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}progress{width:100%;accent-color:var(--ink);height:14px}button,select{font:inherit;font-weight:740;min-height:46px;border-radius:11px;padding:9px 13px}button{background:var(--ink);color:white;border:1px solid transparent;cursor:pointer}button:disabled{cursor:default;opacity:.55}button:focus-visible,select:focus-visible{outline:3px solid #96620a;outline-offset:3px}.wide{width:100%;margin-top:9px}.secondary{background:transparent;color:var(--ink);border-color:var(--ink)}.banner{margin-top:14px;padding:9px 12px;border-radius:10px;background:#e8f0f8;min-height:45px}.row{display:flex;justify-content:space-between;gap:9px;align-items:center}.note{font-size:.92rem;color:#354a65}.bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:22px}.bottom button{font-size:.88rem}select{width:100%;margin:4px 0 10px;color:var(--ink);background:white;border:1px solid #9ba9b9}.reward{padding:12px 13px;background:#fff0c6;border-radius:12px}.tight{margin:0}
+
+.qrbox{display:grid;justify-items:center;gap:6px;padding:12px;background:white;border:1px solid var(--line);border-radius:14px;text-align:center}.qrbox img{width:164px;height:164px;max-width:100%;object-fit:contain}.qrbox p{margin:0}.camera{width:100%;max-height:300px;aspect-ratio:4/3;object-fit:cover;background:var(--ink);border-radius:12px;margin-top:10px}.manual{display:flex;gap:8px;align-items:stretch;margin:8px 0}.manual input{font:inherit;width:0;flex:1;min-height:46px;border-radius:11px;border:1px solid #9ba9b9;padding:8px;color:var(--ink);background:white}.manual input:focus-visible{outline:3px solid #96620a;outline-offset:2px}[hidden]{display:none!important}.cash-status{margin:12px 0;font-weight:750}
+</style><div class="awning" aria-hidden="true"></div>
+<main><header><span class="brand">Yiyo’s Corner</span><span class="badge">TEST ONLY</span></header>
+<nav class="tabs" aria-label="Demo view"><button id="customerTab" aria-pressed="true">Customer</button><button id="cashierTab" aria-pressed="false">Cashier</button></nav>
+<section id="customer" class="panel"><div class="label">Yiyo’s Loyalty Card</div><h1>Good coffee.<br>Good rewards.</h1><p id="intro">Try what a customer sees after scanning the separate loyalty sign. No app download.</p><button id="scan" class="wide">Simulate scanning the sign</button>
+<div id="card" hidden><div class="row"><strong id="count"></strong><span class="note">Demo card YC-1042</span></div><progress id="bar" value="4" max="5" aria-label="Stamp progress"></progress><div class="stamps" id="stamps" aria-hidden="true"></div><div class="reward"><strong id="rewardTitle"></strong><p id="rewardInfo" class="tight"></p></div><div class="qrbox"><strong>Show this code at checkout</strong><img src="demo-card.png" width="164" height="164" alt="QR code for demo loyalty card YC-1042"><p class="note">Demo card code: <strong>YC-1042</strong></p></div></div></section>
+<section id="cashier" class="panel" hidden><div class="label">Counter demo</div><h1>Cashier</h1><p id="staffIntro">Scan the code shown on the customer’s card, or enter the code manually.</p>
+<button id="openCam" class="wide">Scan with camera</button><video id="camera" class="camera" muted playsinline hidden aria-label="Camera preview for scanning demo cards"></video><button id="stopCam" class="wide secondary" hidden>Stop camera</button>
+<form id="manual"><label for="code">Enter demo card code</label><div class="manual"><input id="code" placeholder="YC-1042" autocapitalize="characters" autocomplete="off" maxlength="32" required><button>Find card</button></div></form>
+<p id="scanStatus" class="cash-status" role="status">No card loaded.</p>
+<div id="checkout" hidden><p>Card <strong>YC-1042</strong> · <span id="staffCount"></span></p><label for="order">Choose a paid demo order</label><select id="order"><option value="101">Order #101 · Iced coffee</option><option value="102">Order #102 · Iced latte</option></select><button id="stamp" class="wide">Mark paid and add stamp</button><button id="redeem" class="wide secondary">Redeem demo reward</button><p class="note">A demo order counts once. Rewards can only be redeemed on a full card.</p></div></section>
+<p class="banner" role="status" id="status">Tip: Scan the sign first, then switch to Cashier.</p>
+<p><a href="/offline.html">Try the offline cashier pilot</a></p><footer class="bottom"><span class="note">Demo only. No payments, real rewards, or customer data.</span><button id="reset" class="secondary">Reset demo</button></footer></main>
+<script src="jsQR.js"></script><script>
+const target=5, sample="YC-1042", qrValue="YIYO-DEMO:"+sample;function start(){return {n:4,seen:false,loaded:false,used:new Set(),last:false}}
+function add(s,order){if(!s.loaded)return "Scan or enter the sample card first.";if(s.used.has(order))return "That order already earned a stamp.";if(s.n===target)return "Redeem the current reward before adding another stamp.";s.used.add(order);s.n++;s.last=false;return s.n===target?"Stamp added. Reward unlocked.":"Stamp added for the paid order."}
+function redeem(s){if(!s.loaded)return "Scan or enter the sample card first.";if(s.n!==target)return "The card is not full yet.";s.n=0;s.last=true;return "Demo reward redeemed. A new card cycle has started."}
+const el=id=>document.getElementById(id);let state=start(),view='customer';
+const cup='<svg viewBox="0 0 24 24"><path d="M4 7h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 8h2a2 2 0 0 1 0 4h-2M3 21h16M9 3h3"/></svg>';
+function render(message){const n=state.n;el('customer').hidden=view!=='customer';el('cashier').hidden=view!=='cashier';for(const t of ['customer','cashier'])el(t+'Tab').setAttribute('aria-pressed',String(view===t));
+el('scan').hidden=el('intro').hidden=state.seen;el('card').hidden=!state.seen;el('count').textContent=el('staffCount').textContent=n+' of '+target+' stamps';el('bar').value=n;el('stamps').innerHTML=Array.from({length:target},(_,i)=>'<span class="stamp'+(i<n?' filled':'')+'">'+(i<n?cup:i+1)+'</span>').join('');
+el('rewardTitle').textContent=n===target?'Reward ready':state.last?'Reward claimed':'Sample reward: 1 house iced coffee';el('rewardInfo').textContent=n===target?'Show the cashier to redeem your demo iced coffee.':state.last?'Your next stamp starts a fresh card.':'The 5-stamp goal is for this demo only.';
+el('redeem').disabled=!state.loaded||n!==target;el('stamp').disabled=!state.loaded;el('checkout').hidden=!state.loaded;
+if(message)el('status').textContent=message}
+let stream=null, scanId=0;
+function setScanMessage(s){el('scanStatus').textContent=s}
+function stopCamera(){scanId++;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}el('camera').srcObject=null;el('camera').hidden=true;el('stopCam').hidden=true;el('openCam').disabled=false;}
+function loadCard(code,fromCamera=false){
+ const clean=String(code||'').trim().toUpperCase();
+ if(clean!==(fromCamera?qrValue:sample)){setScanMessage(fromCamera?'That QR isn’t the Yiyo demo card. Try the QR shown in Customer.':'Card not found. Enter YC-1042 from the demo card.');return false}
+ stopCamera();state.loaded=true;setScanMessage('Demo card found. No stamp added yet.');render('Card loaded. Mark a demo order paid to award the stamp.');return true
+}
+async function startCamera(){
+ if(!navigator.mediaDevices?.getUserMedia||!window.jsQR){setScanMessage('Camera scanning isn’t available here. Open the link in your browser or enter YC-1042 below.');return}
+ stopCamera();const id=scanId;const video=el('camera');
+ el('openCam').disabled=true;el('stopCam').hidden=false;setScanMessage('Allow camera access, then point at the demo card QR.');
+ try{
+ const capture=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:960},height:{ideal:720}}});
+ if(id!==scanId||view!=='cashier'){capture.getTracks().forEach(t=>t.stop());return}
+ stream=capture;video.srcObject=capture;video.hidden=false;await video.play();
+ if(id!==scanId)return;
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+ const loop=()=>{
+ if(id!==scanId)return;
+ if(video.readyState>=2&&video.videoWidth>0){
+ const scale=Math.min(1,800/Math.max(video.videoWidth,video.videoHeight));
+ const w=Math.round(video.videoWidth*scale),h=Math.round(video.videoHeight*scale);
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+ ctx.drawImage(video,0,0,w,h);
+ const im=ctx.getImageData(0,0,w,h), found=window.jsQR(im.data,w,h,{inversionAttempts:'attemptBoth'});
+ if(found&&loadCard(found.data,true))return;
+ }
+ setTimeout(loop,125);
+ };loop();
+ }catch(err){if(id!==scanId)return;stopCamera();setScanMessage('Could not open the camera. Allow access in your browser or enter YC-1042 below.')}
+}
+el('openCam').onclick=startCamera;el('stopCam').onclick=()=>{stopCamera();setScanMessage('Camera stopped. You can enter the sample card code instead.')};
+el('manual').onsubmit=e=>{e.preventDefault();loadCard(el('code').value);};
+window.addEventListener('pagehide',stopCamera);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(stream||el('openCam').disabled))stopCamera();});
+el('customerTab').onclick=()=>{stopCamera();view='customer';render('Customer view.')};el('cashierTab').onclick=()=>{view='cashier';render('Cashier view. These orders are simulated.')};el('scan').onclick=()=>{state.seen=true;render('Card opened. Scanning does not add a stamp.')};el('stamp').onclick=()=>render(add(state,el('order').value));el('redeem').onclick=()=>render(redeem(state));el('reset').onclick=()=>{stopCamera();state=start();view='customer';el('code').value='';setScanMessage('No card loaded.');render('Reset. Start by simulating the scan.')};render();
+</script></html>
