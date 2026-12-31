@@ -1,32 +1,12 @@
-# Yiyo’s Loyalty Card
+# Yiyo’s Loyalty Card Offline — connected Android cashier
 
-A phone-only loyalty prototype for a single café counter, separate from the cash register. The offline cashier pilot issues individual QR cards and saves pretend paid stamps in browser storage.
+The current cashier application is v1.0. The owner operates a single Android device that creates and scans customer QR codes, records one stamp per unique paid order, redeems one eligible drink per ten stamps, exports/restores private backups and keeps working without internet. The customer may carry a photo of the same QR or view the synchronized online card. No POS integration or personal customer information is required.
 
-## Run it in VS Code
+**Current editable Android source:** [Yiyos-Loyalty-Cashier-Source-v1.0.zip](Yiyos-Loyalty-Cashier-Source-v1.0.zip). Extract and open the cashier folder in VS Code. The Java wrapper, bundled web UI, QR libraries, build instructions and tests are included. The [separate database schema](loyalty-schema.sql) is included in the archive and used in the dedicated loyalty project. Never run it in a different project without reviewing it.
 
-Clone this repo and open the project folder in VS Code. From its terminal on Windows with Python installed:
+Customer app: https://t9-14.github.io/Yiyos-Loyalty-Online/
+Customer repository: https://github.com/t9-14/Yiyos-Loyalty-Online
 
-```powershell
-py -m http.server 4173 --directory dist
-```
+The hosted database and website flow are verified against disposable data. The actual cashier phone's camera, offline reopening, online reconnect, file-picker backup/restore and staff setup must be checked before live customer enrollment. The older browser pilot files in this repository remain for historical reference; they do not sync with this Android app. Use the v1.0 Android source, not the historical test pages.
 
-Open http://localhost:4173 and choose **Try the offline cashier pilot**. On macOS or Linux use `python3` instead of `py`. Use HTTPS on a phone; opening the HTML as a file cannot enable the service worker or camera. No package installation is required to run the prototype.
-
-## Airplane-mode test
-
-1. Open the offline pilot while online on one cashier phone. Wait for **Offline files ready**, then save the page to the home screen.
-2. Fully close it, turn on airplane mode with Wi-Fi off, and reopen it. Tap **New test card**.
-3. Photograph the QR with a second phone, then scan that photo from **Scan a card** on the cashier phone. Scanning alone does not add a stamp. If camera permission fails, enter the card code manually.
-4. Enter pretend paid order **101**, add the stamp, then close and reopen the app while still offline.
-5. Find the same card and confirm it has one stamp. Reusing order 101 should not change the balance.
-
-## Scope and verification
-
-Test data only. Records stay in the cashier phone’s browser. There is no sync, backup, account recovery, staff authentication, connection to the POS, or real reward fulfillment. Clearing browser site data erases test records. Do not use it for real transactions. The cold-launch and camera steps still need verification on the actual cashier phone.
-
-Run `node tests/offline.test.cjs` to check distinct card IDs, lookup without stamping, duplicate order refusal, storage failure, and reopening saved records.
-
-- `dist/index.html`: original camera demo.
-- `dist/offline.html`, `offline-ui.js`, and `offline-ledger.js`: offline pilot and local data.
-- `dist/loyalty-sw.js` and `loyalty.webmanifest`: offline files and install settings.
-- QR dependencies: jsQR and QR Code Generator. Their license notices are included in `dist/`.
+Staff credentials, signing keys, production backups and customer card links are intentionally excluded from this public repository. The actual APK and cashier configuration are supplied privately to the store owner. This project does not support simultaneous cashier devices. The customer's online balance is the last synchronized state; the physical cashier is authoritative for redemptions.
